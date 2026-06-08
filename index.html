@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Farhan Modz Scripts | Trevor Creatures Script</title>
+  <!-- Fonts & Base -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c10;
+      font-family: 'Inter', sans-serif;
+      color: #eef2ff;
+      line-height: 1.5;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* phone optimized container - fixed max width */
+    .phone-frame {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      background: #0a0c10;
+      min-height: 100vh;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.05);
+    }
+
+    .container {
+      padding: 1.8rem 1.5rem 2.5rem 1.5rem;
+    }
+
+    /* header section - exactly like reference but with Farhan branding */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #c084fc, #60a5fa);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .youtube {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .youtube strong {
+      color: #facc15;
+      font-weight: 600;
+    }
+
+    /* single script card - premium style exactly like zuri */
+    .script-card {
+      background: rgba(18, 22, 35, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.5);
+      transition: transform 0.2s ease, border-color 0.2s;
+      overflow: hidden;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .card-header {
+      padding: 1.3rem 1.5rem 0.6rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .script-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(to right, #f0f3ff, #cbd5e1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1.3;
+    }
+
+    .premium-badge {
+      background: linear-gradient(145deg, #facc15, #eab308);
+      color: #0f0f1a;
+      font-weight: 800;
+      font-size: 0.68rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 40px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 0 6px rgba(250,204,21,0.5);
+    }
+
+    .code-area {
+      background: #03050a;
+      margin: 1.3rem 1.3rem 0.8rem 1.3rem;
+      border-radius: 1.2rem;
+      border: 1px solid #2d3348;
+      overflow: hidden;
+    }
+
+    .code-area pre {
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #b9c3e6;
+      white-space: pre-wrap;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    .copy-btn {
+      background: #1e243b;
+      border: none;
+      color: #facc15;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.45rem 1.2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+      margin: 0 1.3rem 1.2rem 1.3rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .copy-btn:hover {
+      background: #facc15;
+      color: #0a0c10;
+      box-shadow: 0 0 10px #facc15;
+    }
+
+    .executor-note {
+      padding: 0 1.5rem 1.2rem 1.5rem;
+      font-size: 0.7rem;
+      color: #6c7aa5;
+      border-top: none;
+    }
+
+    /* footer exactly like reference */
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #5b6c9e;
+      border-top: 1px solid #1e293b;
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-note a, .footer-note strong {
+      color: #facc15;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    /* toast message exactly like zuri */
+    .toast-msg {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: #1e293b;
+      backdrop-filter: blur(12px);
+      border-left: 4px solid #facc15;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 999;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease;
+      color: white;
+      white-space: nowrap;
+      width: auto;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* no photo, clean spacing */
+    button {
+      background: none;
+      border: none;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.2rem 1.2rem 2rem 1.2rem;
+      }
+      .script-title {
+        font-size: 1.3rem;
+      }
+      .code-area pre {
+        font-size: 0.7rem;
+      }
+      .toast-msg {
+        font-size: 0.75rem;
+        white-space: nowrap;
+        padding: 0.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="phone-frame">
+  <div class="container">
+    <!-- header: Farhan Modz Scripts + YT FarhanModz (trust badge removed) -->
+    <div class="hero">
+      <h1>Farhan Modz Scripts</h1>
+      <div class="youtube">
+        📺 YT: <strong>FarhanModz</strong> · Premium script hub
+      </div>
+    </div>
+
+    <!-- SINGLE SCRIPT CARD: SCP Monsters or Trevor Creatures Script (Premium) -->
+    <div class="script-card">
+      <div class="card-header">
+        <span class="script-title">🐉 SCP Monsters or Trevor Creatures Script</span>
+        <span class="premium-badge">PREMIUM</span>
+      </div>
+      <div class="code-area">
+        <pre id="mainScriptCode">loadstring(game:HttpGet("https://pastebin.com/raw/6SUpP3Z3"))()</pre>
+      </div>
+      <button class="copy-btn" id="copyMainBtn">
+        📋 COPY SCRIPT
+      </button>
+      <div class="executor-note">
+        // Paste into your executor (Synapse X, KRNL, Scriptware)
+      </div>
+    </div>
+
+    <!-- extra note removed as requested -->
+
+    <div class="footer-note">
+      <span>© 2026 Farhan Modz Scripts · YouTube: <strong>FarhanModz</strong> · Use responsibly</span>
+      <span>📱 Mobile optimized</span>
+    </div>
+  </div>
+</div>
+
+<div id="copyToast" class="toast-msg">✓ Script Copied!</div>
+
+<script>
+  (function() {
+    const copyButton = document.getElementById('copyMainBtn');
+    const toast = document.getElementById('copyToast');
+    const scriptPre = document.getElementById('mainScriptCode');
+    let toastTimeout;
+
+    function showToast(message = "✓ Script Copied!") {
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toast.textContent = message;
+      toast.classList.add('show');
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    async function copyScriptText(text, buttonElement) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const originalHTML = buttonElement.innerHTML;
+        buttonElement.innerHTML = "✓ COPIED!";
+        setTimeout(() => {
+          buttonElement.innerHTML = originalHTML;
+        }, 1500);
+        showToast("✓ Script Copied!");
+      } catch (err) {
+        // fallback for older browsers / mobile
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        const originalHTML = buttonElement.innerHTML;
+        buttonElement.innerHTML = "✓ COPIED!";
+        setTimeout(() => {
+          buttonElement.innerHTML = originalHTML;
+        }, 1500);
+        showToast("✓ Copied to clipboard");
+      }
+    }
+
+    if (copyButton && scriptPre) {
+      copyButton.addEventListener('click', () => {
+        const scriptContent = scriptPre.innerText.trim();
+        copyScriptText(scriptContent, copyButton);
+      });
+    }
+
+    console.log("Farhan Modz Scripts | Trevor Creatures | Ready for Vercel");
+  })();
+</script>
+</body>
+</html>
